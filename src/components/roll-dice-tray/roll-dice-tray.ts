@@ -100,7 +100,7 @@ class RollDiceTray extends BaseComponent<'details'> {
 
     const preferDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    preferDarkQuery.addEventListener('change', (event: Event) => {
+    preferDarkQuery.addEventListener('change', () => {
       const theme = document.documentElement.getAttribute('data-theme');
       if (theme === THEME_OPTIONS.dark || theme === THEME_OPTIONS.light) return;
 
