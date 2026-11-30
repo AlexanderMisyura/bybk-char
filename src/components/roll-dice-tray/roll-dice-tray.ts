@@ -98,6 +98,15 @@ class RollDiceTray extends BaseComponent<'details'> {
       }
     });
 
+    const preferDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    preferDarkQuery.addEventListener('change', (event: Event) => {
+      const theme = document.documentElement.getAttribute('data-theme');
+      if (theme === THEME_OPTIONS.dark || theme === THEME_OPTIONS.light) return;
+
+      this.makeDiceMatchTheme(preferDarkQuery.matches);
+    });
+
     const themeObserver = new MutationObserver((mutationList) => {
       if (mutationList[0].attributeName === 'data-theme') {
         const theme = document.documentElement.getAttribute('data-theme');
@@ -107,12 +116,7 @@ class RollDiceTray extends BaseComponent<'details'> {
         } else if (theme === THEME_OPTIONS.light) {
           this.tray.setSkin(DICE_SKIN.WHITE_PLASTIC);
         } else {
-          const preferDark = window.matchMedia('(prefers-color-scheme: dark)');
-          if (preferDark.matches) {
-            this.tray.setSkin(DICE_SKIN.OBSIDIAN_STONE);
-          } else {
-            this.tray.setSkin(DICE_SKIN.WHITE_PLASTIC);
-          }
+          this.makeDiceMatchTheme(preferDarkQuery.matches);
         }
       }
     });
@@ -124,6 +128,14 @@ class RollDiceTray extends BaseComponent<'details'> {
     document.addEventListener('DOMContentLoaded', () => this.setCanvasSize());
 
     window.addEventListener('resize', debounce(this.setCanvasSize.bind(this)));
+  }
+
+  private makeDiceMatchTheme(isDarkMatches: boolean) {
+    if (isDarkMatches) {
+      this.tray.setSkin(DICE_SKIN.OBSIDIAN_STONE);
+    } else {
+      this.tray.setSkin(DICE_SKIN.WHITE_PLASTIC);
+    }
   }
 
   private setCanvasSize() {
